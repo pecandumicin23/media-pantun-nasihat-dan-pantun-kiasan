@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Pantun Interaktif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --hijau: #166534;
+      --hijau-mid: #15803d;
+      --hijau-muda: #bbf7d0;
+      --hijau-pale: #f0fdf4;
+      --coklat: #78350f;
+      --kuning: #fef08a;
+      --putih: #ffffff;
+      --abu: #6b7280;
+      --gelap: #1a2e1a;
+      --card-shadow: 0 4px 24px rgba(21,128,61,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--hijau-pale);
+      color: var(--gelap);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #166534 45%, #15803d 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 60px 24px 56px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(187,247,208,0.08) 0%, transparent 40%);
+    }
+    .hero-leaf {
+      position: absolute;
+      font-size: 120px;
+      opacity: 0.07;
+      line-height: 1;
+    }
+    .hero-leaf.l1 { top: -20px; left: -10px; transform: rotate(-20deg); }
+    .hero-leaf.l2 { bottom: -30px; right: 20px; transform: rotate(30deg); font-size: 160px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #bbf7d0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 99px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-family: 'Lora', serif;
+      font-size: clamp(28px, 5vw, 48px);
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.8);
+      font-size: 16px;
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ── NAV TABS ── */
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 28px 16px 0;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 24px;
+      border: 2px solid #d1fae5;
+      border-radius: 99px;
+      background: #fff;
+      color: var(--abu);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--hijau-mid); color: var(--hijau-mid); }
+    .tab-btn.active {
+      background: var(--hijau-mid);
+      border-color: var(--hijau-mid);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(21,128,61,0.35);
+    }
+
+    /* ── MAIN CONTENT ── */
+    .container { max-width: 960px; margin: 0 auto; padding: 36px 20px 60px; }
+    .tab-panel { display: none; animation: fadeUp 0.35s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+    @media (max-width: 640px) { .section-header { grid-template-columns: 1fr; } }
+
+    .section-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: var(--card-shadow);
+    }
+    .section-img-placeholder {
+      width: 100%;
+      height: 220px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      box-shadow: var(--card-shadow);
+    }
+    .nasihat-placeholder { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+    .kiasan-placeholder  { background: linear-gradient(135deg, #cffafe, #a5f3fc); }
+
+    .section-info h2 {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      color: var(--hijau);
+      margin-bottom: 12px;
+    }
+    .section-info p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #374151;
+    }
+
+    /* ── PANTUN CARDS ── */
+    .pantun-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    @media (max-width: 640px) { .pantun-grid { grid-template-columns: 1fr; } }
+
+    .pantun-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: var(--card-shadow);
+      border-left: 5px solid var(--hijau-mid);
+      position: relative;
+      overflow: hidden;
+    }
+    .pantun-card.kiasan { border-left-color: #0891b2; }
+    .pantun-card::before {
+      content: '"';
+      font-family: 'Lora', serif;
+      font-size: 120px;
+      color: var(--hijau-muda);
+      position: absolute;
+      top: -20px;
+      right: 12px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .pantun-card.kiasan::before { color: #cffafe; }
+    .pantun-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--hijau-mid);
+      margin-bottom: 10px;
+    }
+    .pantun-card.kiasan .pantun-label { color: #0891b2; }
+    .pantun-baris {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 2;
+      color: var(--gelap);
+    }
+    .sampiran { color: #6b7280; }
+    .isi { color: var(--gelap); font-weight: 600; font-style: normal; }
+
+    /* ── CIRI BOX ── */
+    .ciri-box {
+      background: #fff;
+      border: 1.5px solid #d1fae5;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: var(--card-shadow);
+    }
+    .ciri-box h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--hijau);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ciri-box ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+    .ciri-box li {
+      background: var(--hijau-pale);
+      border: 1px solid #bbf7d0;
+      color: var(--hijau);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 99px;
+    }
+    .ciri-box.kiasan li { background: #ecfeff; border-color: #a5f3fc; color: #0e7490; }
+
+    /* ── FORM PROYEK ── */
+    .proyek-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    @media (max-width: 700px) { .proyek-layout { grid-template-columns: 1fr; } }
+
+    .form-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--card-shadow);
+    }
+    .form-card h2 {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      color: var(--hijau);
+      margin-bottom: 20px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1.5px solid #d1fae5;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      color: var(--gelap);
+      background: var(--hijau-pale);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--hijau-mid); background: #fff; }
+    .form-group textarea { resize: vertical; min-height: 70px; }
+
+    .input-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: var(--hijau-mid);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-submit:hover { background: var(--hijau); }
+    .btn-submit:active { transform: scale(0.98); }
+
+    .form-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      display: none;
+    }
+    .form-msg.ok { background: #d1fae5; color: #166534; display: block; }
+    .form-msg.err { background: #fee2e2; color: #991b1b; display: block; }
+
+    /* ── LIST PROYEK ── */
+    .list-card { background: #fff; border-radius: 20px; padding: 28px; box-shadow: var(--card-shadow); }
+    .list-card h2 {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      color: var(--hijau);
+      margin-bottom: 20px;
+    }
+    .list-empty { color: var(--abu); font-size: 14px; text-align: center; padding: 32px 0; }
+
+    .proyek-item {
+      border: 1.5px solid #d1fae5;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--hijau-pale);
+      position: relative;
+      animation: fadeUp 0.3s ease;
+    }
+    .proyek-item-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .proyek-item-name { font-weight: 700; font-size: 14px; color: var(--hijau); }
+    .proyek-item-meta { font-size: 11px; color: var(--abu); margin-top: 2px; }
+    .proyek-item-pantun {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.8;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #bbf7d0;
+    }
+    .btn-hapus {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #f87171;
+      font-size: 18px;
+      padding: 0 4px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .btn-hapus:hover { color: #dc2626; }
+
+    /* ── TUGAS BOX ── */
+    .tugas-box {
+      background: linear-gradient(135deg, #14532d, #166534);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 28px;
+      box-shadow: 0 8px 28px rgba(20,83,45,0.3);
+    }
+    .tugas-box h3 {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #bbf7d0;
+    }
+    .tugas-box ol { padding-left: 20px; }
+    .tugas-box li { font-size: 14px; line-height: 1.9; opacity: 0.9; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--abu);
+      border-top: 1px solid #d1fae5;
+    }
+    footer strong { color: var(--hijau-mid); }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-leaf l1">🍃</div>
+  <div class="hero-leaf l2">🌿</div>
+  <div class="hero-badge">Media Pembelajaran Bahasa Indonesia</div>
+  <h1>Media Pembelajaran<br>Pantun Interaktif</h1>
+  <p>Belajar pantun bertemakan lingkungan hidup dengan cara yang menyenangkan dan bermakna</p>
+</header>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('nasihat')">🍀 Pantun Nasihat</button>
+  <button class="tab-btn" onclick="switchTab('kiasan')">🌊 Pantun Kiasan</button>
+  <button class="tab-btn" onclick="switchTab('proyek')">✏️ Proyek Siswa</button>
+</div>
+
+<div class="container">
+
+  <!-- TAB: NASIHAT -->
+  <div id="tab-nasihat" class="tab-panel active">
+    <div class="section-header">
+      <div class="section-img-placeholder nasihat-placeholder">🌳</div>
+      <div class="section-info">
+        <h2>Pantun Nasihat</h2>
+        <p>Pantun nasihat adalah pantun yang berisi petuah, pesan moral, atau ajaran kebaikan pada bagian isi (baris ke-3 dan ke-4). Dalam konteks lingkungan, pantun nasihat mengajak pembaca untuk menjaga dan melestarikan alam.</p>
+      </div>
+    </div>
+
+    <div class="pantun-grid">
+      <div class="pantun-card">
+        <div class="pantun-label">✦ Contoh 1</div>
+        <div class="pantun-baris">
+          <div class="sampiran">Tangkap ikan di tengah telaga,</div>
+          <div class="sampiran">Ikan dilukis sama seniman.</div>
+          <div class="isi">Bila kebersihan selalu dijaga,</div>
+          <div class="isi">Tentu hidup terasa nyaman.</div>
+        </div>
+      </div>
+      <div class="pantun-card">
+        <div class="pantun-label">✦ Contoh 2</div>
+        <div class="pantun-baris">
+          <div class="sampiran">Beli baju, beli celana,</div>
+          <div class="sampiran">Warnanya hitam ada dua.</div>
+          <div class="isi">Hujan turun jadi bencana,</div>
+          <div class="isi">Karena hutan hilang semua.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ciri-box">
+      <h3>📌 Ciri-Ciri Pantun Nasihat</h3>
+      <ul>
+        <li>4 baris per bait</li>
+        <li>Baris 1–2 = Sampiran</li>
+        <li>Baris 3–4 = Isi / Pesan Moral</li>
+        <li>Rima akhir a-b-a-b</li>
+        <li>8–12 suku kata per baris</li>
+        <li>Isi berupa petuah atau ajakan</li>
+        <li>Satu bait terdiri dari empat baris atau larik</li>
+        <li>Setiap baris idealnya 8–12 suku kata atau 4–6 kata</li>
+        <li>Pola sajak akhir a-b-a-b (rima silang) atau a-a-a-a</li>
+        <li>Baris 1 & 2 = sampiran (pengantar), baris 3 & 4 = isi (pesan utama)</li>
+        <li>Puisi lama yang awalnya lisan, padat makna, dan sering menggunakan bahasa kiasan</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB: KIASAN -->
+  <div id="tab-kiasan" class="tab-panel">
+    <div class="section-header">
+      <div class="section-img-placeholder kiasan-placeholder">🌊</div>
+      <div class="section-info">
+        <h2>Pantun Kiasan</h2>
+        <p>Pantun kiasan menyampaikan pesan secara tidak langsung melalui perumpamaan atau perbandingan. Makna sebenarnya tersembunyi di balik kiasan. Tema lingkungan disampaikan lewat perumpamaan alam.</p>
+      </div>
+    </div>
+
+    <div class="pantun-grid">
+      <div class="pantun-card kiasan">
+        <div class="pantun-label">✦ Contoh 1</div>
+        <div class="pantun-baris">
+          <div class="sampiran">Pergi ke kedai membeli bunga,</div>
+          <div class="sampiran">Bunga dibeli cantik sekali.</div>
+          <div class="isi">Alam sekitar perlu dijaga,</div>
+          <div class="isi">Agar hidup sentiasa asri.</div>
+        </div>
+      </div>
+      <div class="pantun-card kiasan">
+        <div class="pantun-label">✦ Contoh 2</div>
+        <div class="pantun-baris">
+          <div class="sampiran">Menanam padi di waktu fajar,</div>
+          <div class="sampiran">Cahaya surya mulai memancar.</div>
+          <div class="isi">Alam hijau haruslah dikejar,</div>
+          <div class="isi">Biar rezeki anak cucu lancar.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ciri-box kiasan">
+      <h3>📌 Ciri-Ciri Pantun Kiasan</h3>
+      <ul>
+        <li>4 baris per bait</li>
+        <li>Baris 1–2 = Sampiran</li>
+        <li>Baris 3–4 = Isi Kiasan</li>
+        <li>Rima akhir a-b-a-b</li>
+        <li>Pesan tersirat / tidak langsung</li>
+        <li>Menggunakan perumpamaan</li>
+        <li>Satu bait terdiri dari empat baris atau larik</li>
+        <li>Setiap baris idealnya 8–12 suku kata atau 4–6 kata</li>
+        <li>Pola sajak akhir a-b-a-b (rima silang) atau a-a-a-a</li>
+        <li>Baris 1 & 2 = sampiran (pengantar), baris 3 & 4 = isi (pesan utama)</li>
+        <li>Puisi lama yang awalnya lisan, padat makna, dan sering menggunakan bahasa kiasan</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB: PROYEK -->
+  <div id="tab-proyek" class="tab-panel">
+    <div class="proyek-layout">
+
+      <!-- FORM -->
+      <div class="form-card">
+        <h2>✏️ Buat Pantunmu</h2>
+        <div class="form-group">
+          <label>Nama Siswa</label>
+          <input type="text" id="inp-nama" placeholder="Masukkan nama kamu...">
+        </div>
+        <div class="form-group">
+          <label>Judul Proyek</label>
+          <input type="text" id="inp-judul" placeholder="Contoh: Pantun Peduli Laut">
+        </div>
+        <div class="form-group">
+          <label>Jenis Pantun</label>
+          <select id="inp-tipe">
+            <option value="nasihat">Pantun Nasihat</option>
+            <option value="kiasan">Pantun Kiasan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tema Lingkungan</label>
+          <select id="inp-tema">
+            <option value="Pencemaran Laut">Pencemaran Laut</option>
+            <option value="Pemanasan Global">Pemanasan Global</option>
+            <option value="Deforestasi">Deforestasi</option>
+            <option value="Polusi Udara">Polusi Udara</option>
+            <option value="Daur Ulang">Daur Ulang</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sampiran (Baris 1 & 2)</label>
+          <div class="input-pair">
+            <input type="text" id="inp-s1" placeholder="Baris 1...">
+            <input type="text" id="inp-s2" placeholder="Baris 2...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Isi (Baris 3 & 4)</label>
+          <div class="input-pair">
+            <input type="text" id="inp-i1" placeholder="Baris 3...">
+            <input type="text" id="inp-i2" placeholder="Baris 4...">
+          </div>
+        </div>
+        <button class="btn-submit" onclick="simpanPantun()">🌿 Simpan Pantun</button>
+        <div class="form-msg" id="form-msg"></div>
+      </div>
+
+      <!-- LIST -->
+      <div>
+        <div class="list-card">
+          <h2>📋 Kampanye Siswa</h2>
+          <div id="proyek-list">
+            <div class="list-empty">Belum ada pantun yang disimpan.<br>Yuk buat pantunmu! 🌱</div>
+          </div>
+        </div>
+
+        <div class="tugas-box">
+          <h3>📝 Petunjuk Mengerjakan</h3>
+          <ol>
+            <li>Pilih jenis pantun yang ingin dibuat</li>
+            <li>Tentukan tema lingkungan yang menarik bagimu</li>
+            <li>Tulis sampiran (baris 1 & 2) terlebih dahulu</li>
+            <li>Buat isi (baris 3 & 4) yang bersajak dengan sampiran</li>
+            <li>Pastikan rima akhir berpola a-b-a-b dan a-a-a-a</li>
+            <li>Klik "Simpan Pantun" jika sudah selesai</li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Media Pembelajaran Bahasa Indonesia &mdash; <strong>Kelas 6 SDN Maju Mundur</strong><br>
+  Tema: Lingkungan Hidup &bull; Kurikulum Merdeka</p>
+</footer>
+
+<script>
+  // ── Tab switching ──
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ── Data store (in-memory) ──
+  let pantunList = [];
+
+  function simpanPantun() {
+    const nama  = document.getElementById('inp-nama').value.trim();
+    const judul = document.getElementById('inp-judul').value.trim();
+    const tipe  = document.getElementById('inp-tipe').value;
+    const tema  = document.getElementById('inp-tema').value;
+    const s1    = document.getElementById('inp-s1').value.trim();
+    const s2    = document.getElementById('inp-s2').value.trim();
+    const i1    = document.getElementById('inp-i1').value.trim();
+    const i2    = document.getElementById('inp-i2').value.trim();
+
+    if (!nama || !judul || !s1 || !s2 || !i1 || !i2) {
+      tampilPesan('⚠️ Semua kolom harus diisi ya!', 'err');
+      return;
+    }
+
+    const item = { id: Date.now(), nama, judul, tipe, tema, s1, s2, i1, i2 };
+    pantunList.unshift(item);
+    renderList();
+    resetForm();
+    tampilPesan('✅ Pantun berhasil disimpan!', 'ok');
+  }
+
+  function hapusPantun(id) {
+    pantunList = pantunList.filter(p => p.id !== id);
+    renderList();
+  }
+
+  function renderList() {
+    const container = document.getElementById('proyek-list');
+    if (pantunList.length === 0) {
+      container.innerHTML = '<div class="list-empty">Belum ada pantun yang disimpan.<br>Yuk buat pantunmu! 🌱</div>';
+      return;
+    }
+    container.innerHTML = pantunList.map(p => `
+      <div class="proyek-item">
+        <div class="proyek-item-header">
+          <div>
+            <div class="proyek-item-name">${escHtml(p.nama)} &mdash; ${escHtml(p.judul)}</div>
+            <div class="proyek-item-meta">${p.tipe === 'nasihat' ? 'Pantun Nasihat' : 'Pantun Kiasan'} &bull; ${escHtml(p.tema)}</div>
+          </div>
+          <button class="btn-hapus" onclick="hapusPantun(${p.id})" title="Hapus">✕</button>
+        </div>
+        <div class="proyek-item-pantun">
+          ${escHtml(p.s1)}<br>
+          ${escHtml(p.s2)}<br>
+          <strong>${escHtml(p.i1)}</strong><br>
+          <strong>${escHtml(p.i2)}</strong>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function resetForm() {
+    ['inp-nama','inp-judul','inp-s1','inp-s2','inp-i1','inp-i2'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+  }
+
+  function tampilPesan(teks, tipe) {
+    const el = document.getElementById('form-msg');
+    el.textContent = teks;
+    el.className = 'form-msg ' + tipe;
+    setTimeout(() => { el.className = 'form-msg'; }, 3000);
+  }
+
+  function escHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+</script>
+</body>
+</html>
